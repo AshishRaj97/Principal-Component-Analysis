@@ -1,47 +1,67 @@
-# PCA from Scratch
+# Principal Component Analysis from Scratch
 
-This repository contains a minimal implementation of **Principal Component Analysis (PCA)** using NumPy with an API similar to scikit-learn.
+A NumPy-based implementation of **Principal Component Analysis (PCA)** built to understand the algorithm beyond calling a library function. The project follows a scikit-learn-style estimator interface and compares the implementation with scikit-learn on a demonstration dataset.
 
-The goal of this project is to understand how PCA works internally by implementing the algorithm from first principles. This project was created as preparation for implementing more advanced algorithms such as **Geographically Weighted PCA (GWPCA)**.
+This work was also a learning step toward understanding more advanced methods, including geographically weighted PCA.
 
-## Overview
+## Why this project?
 
-Principal Component Analysis is a dimensionality reduction technique that finds orthogonal directions (principal components) capturing the maximum variance in a dataset. The data is then projected onto these components to obtain a lower-dimensional representation.
+PCA transforms correlated features into a smaller set of orthogonal components that retain as much of the original variance as possible. Implementing it directly is a useful way to understand centering, singular value decomposition, projection, and reconstruction.
 
-This implementation follows the standard procedure:
+## How it works
 
-1. Center the data by subtracting the feature means  
-2. Compute Singular Value Decomposition (SVD)  
-3. Extract principal components  
-4. Project the data onto the selected components  
+1. Validate the input matrix.
+2. Calculate and subtract the feature-wise mean.
+3. Apply Singular Value Decomposition (SVD).
+4. Select the leading principal directions.
+5. Project the data into the lower-dimensional space.
+6. Reconstruct an approximation of the original data when requested.
 
-SVD is used because it is numerically stable and commonly used in modern PCA implementations.
+SVD is used as a numerically stable way to obtain principal directions.
 
 ## Implementation
 
-The implementation is split into two files:
+The repository separates shared estimator utilities from the PCA implementation:
 
-- **`base.py`** – shared utilities such as input validation, centering, and fitted-state checks  
-- **`pca.py`** – the main PCA estimator implementing:
-  - `fit`
-  - `transform`
-  - `fit_transform`
-  - `inverse_transform`
+- **base.py** – shared utilities, input validation, centering, and fitted-state checks.
+- **pca.py** – PCA estimator methods: fit, transform, fit_transform, and inverse_transform.
 
-The estimator exposes standard PCA attributes:
-
-- `components_`
-- `explained_variance_`
-- `explained_variance_ratio_`
-- `singular_values_`
+The fitted estimator exposes:
+- components_
+- explained_variance_
+- explained_variance_ratio_
+- singular_values_
 
 ## Demonstration
 
-The notebook `pca_explore.ipynb` demonstrates:
+The pca_explore.ipynb notebook demonstrates the algorithm, applies the implementation to the Iris dataset, visualizes the reduced representation, and compares the results with scikit-learn PCA.
 
-- the PCA algorithm
-- how the implementation works
-- comparison with scikit-learn
-- visualization using the Iris dataset
+The principal directions can differ in sign while representing the same subspace. This sign ambiguity is expected with singular vectors and should not be mistaken for a disagreement in the PCA result.
 
-Outputs match scikit-learn PCA up to sign ambiguity, which is expected because singular vectors are not unique in sign.
+## Run locally
+
+~~~bash
+git clone https://github.com/AshishRaj97/Principal-Component-Analysis.git
+cd Principal-Component-Analysis
+python -m venv .venv
+pip install numpy pandas matplotlib scikit-learn jupyter
+~~~
+
+Open pca_explore.ipynb in Jupyter to run the demonstration.
+
+## Scope and limitations
+
+This is an educational implementation rather than a drop-in replacement for scikit-learn. Before using it in production, the implementation should be tested across edge cases such as constant columns, rank-deficient matrices, invalid component counts, non-finite values, and data with fewer samples than features.
+
+The repository would benefit from a dedicated automated test suite and a documented estimator API.
+
+## Possible next steps
+
+- Add unit tests for validation, fitted-state behavior, and reconstruction.
+- Compare explained variance and subspace agreement against scikit-learn.
+- Document supported input shapes and component-count constraints.
+- Add examples using synthetic data with known principal directions.
+
+## Author
+
+**Ashish Raj** · [GitHub](https://github.com/AshishRaj97) · [LinkedIn](https://www.linkedin.com/in/ashish-raj-327596306/)
